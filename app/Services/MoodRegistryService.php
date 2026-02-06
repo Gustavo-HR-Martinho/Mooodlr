@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\MoodRegistry;
+
 class MoodRegistryService
 {
     
@@ -13,6 +15,7 @@ class MoodRegistryService
             'evening_mood_score' => $data['evening_mood_score'],
             'food_score' => $data['food_score'],
             'sleep_score' => $data['sleep_score'],
+            'entry_date' => now()->toDateString()
         ]);
     }
 

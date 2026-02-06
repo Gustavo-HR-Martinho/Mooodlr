@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+
+@routes
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
         <meta charset="utf-8">

@@ -10,6 +10,14 @@ use Inertia\Inertia;
 
 class MoodRegistryController extends Controller
 {
+
+    private MoodRegistryService $moodRegistryService;
+
+    public function __construct(MoodRegistryService $moodRegistryService)
+    {
+        $this->moodRegistryService = $moodRegistryService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -31,12 +39,12 @@ class MoodRegistryController extends Controller
      */
     public function store(StoreMoodRegistryRequest $request)
     {
-        $moodRegistry = MoodRegistryService::CreateRegistry($request->validated());
+        $moodRegistry = $this->moodRegistryService->CreateRegistry($request->validated());
 
-        return response()->json([
+        return Inertia::render('dashboard', [
             'message' => 'Mood registry created successfully',
             'data' => $moodRegistry,
-        ], 201);
+        ]);
     }
 
     /**

@@ -21,7 +21,7 @@ return new class extends Migration
             $table->integer('food_score');
             $table->integer('sleep_score');
 
-            $table->date('entry_date')->unique();
+            $table->date('entry_date')->default(now()->toDateString())->unique();
 
             $table->timestamps();
         });
